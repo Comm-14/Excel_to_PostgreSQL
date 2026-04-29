@@ -1,6 +1,6 @@
 # Excel to PostgreSQL
 
-ETL-проект для импорта данных из Excel-диспетчеризации в локальную PostgreSQL с заделом под дальнейшую аналитику в Metabase.
+ETL-проект для импорта данных из Excel-диспетчеризации в локальную PostgreSQL.
 
 ## Что умеет сейчас
 
@@ -70,16 +70,6 @@ excel-to-postgres init-db
 excel-to-postgres import "Dispetcherizatsiya ShP - (monitor sop_shveyka pf) Urazbakhtin (XLSX).xlsx"
 ```
 
-## Metabase как опция
-
-Metabase не является обязательной частью MVP. Если Docker есть, его можно поднять отдельно:
-
-```bash
-docker compose --profile metabase up -d metabase
-```
-
-Дальше в Metabase нужно подключиться к той же PostgreSQL базе.
-
 ## Таблицы
 
 - `import_batches` — сведения о запуске импорта;
@@ -90,6 +80,5 @@ docker compose --profile metabase up -d metabase
 ## Следующие шаги
 
 - добавить Alembic-миграции вместо `create_all`;
-- вынести аналитические `VIEW` под Metabase;
 - покрыть парсер тестами на контрольных Excel-файлах;
 - добавить загрузку из директории с несколькими файлами.

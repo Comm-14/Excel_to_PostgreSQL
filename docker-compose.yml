@@ -10,13 +10,3 @@ services:
       - "5432:5432"
     volumes:
       - ./postgres_data:/var/lib/postgresql/data
-
-  metabase:
-    image: metabase/metabase:latest
-    container_name: excel_dispatch_metabase
-    depends_on:
-      - postgres
-    ports:
-      - "3000:3000"
-    profiles:
-      - metabase
